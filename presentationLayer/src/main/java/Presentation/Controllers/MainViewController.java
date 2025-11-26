@@ -22,7 +22,7 @@ public class MainViewController {
     @FXML
     private void handleButtonClick() {
         List<TeacherDomainModel> teachers = TeacherService.getAllTeachers();
-        for(TeacherDomainModel teacher : teachers){
+        for (TeacherDomainModel teacher : teachers) {
             System.out.println(teacher);
         }
     }

@@ -14,4 +14,8 @@ public class TeacherService {
         List<TeacherDTO> teachers = GlobalConfig.connector.getTeacherDAO().getAllTeachers();
         return TeacherDomainMapper.toDomainList(teachers);
     }
+
+    public static void addTeacher(TeacherDomainModel teacher) {
+        return;
+    }
 }
