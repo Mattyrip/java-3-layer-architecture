@@ -11,6 +11,7 @@
     <modules>
         <module>dataLayer</module>
         <module>domainLayer</module>
+        <module>presentationLayer</module>
     </modules>
 
     <properties>

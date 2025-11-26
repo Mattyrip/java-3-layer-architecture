@@ -1,18 +1,27 @@
 package DataAccess.Connectors;
 
-import DAO.Interface.*;
-import DAO.Sql.*;
 import DataAccess.DAO.Interface.*;
 import DataAccess.DAO.Sql.*;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 public class SqlConnector implements IDataConnector {
 
-    //private Connection connection;
+    private static final String URL = "jdbc:oracle:thin:@localhost:1521/FREEPDB1";
+    private static final String USER = "VIS";
+    private static final String PASSWORD = "polivka";
+
+    private Connection connection;
 
     @Override
     public void open() {
-        // initialize database connection here
-        // this.connection = DriverManager.getConnection(...);
+        try {
+            this.connection = DriverManager.getConnection(URL,USER,PASSWORD);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -22,7 +31,7 @@ public class SqlConnector implements IDataConnector {
 
     @Override
     public ITeacherDAO getTeacherDAO() {
-        return new TeacherSqlDAO();
+        return new TeacherSqlDAO(connection);
     }
 
     @Override

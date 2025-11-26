@@ -1,6 +1,5 @@
 package DataAccess.Connectors;
 
-import DAO.Interface.*;
 import DataAccess.DAO.Interface.*;
 
 public interface IDataConnector {

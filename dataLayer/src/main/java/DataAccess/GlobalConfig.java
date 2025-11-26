@@ -6,7 +6,8 @@ import DataAccess.Connectors.SqlConnector;
 public class GlobalConfig {
     public static IDataConnector connector = new SqlConnector();
     public static String connectionString(){
-        return "jdbc:mysql://localhost:3306/";
+        return "jdbc:oracle:thin:@localhost:1521/FREEPDB1";
+
     }
 
 
