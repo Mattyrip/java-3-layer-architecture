@@ -41,7 +41,7 @@ public class SqlConnector implements IDataConnector {
 
     @Override
     public ILessonDAO getLessonDAO() {
-        return new LessonSqlDAO();
+        return new LessonSqlDAO(connection);
     }
 
     @Override
