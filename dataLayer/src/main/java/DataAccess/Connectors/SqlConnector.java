@@ -36,7 +36,7 @@ public class SqlConnector implements IDataConnector {
 
     @Override
     public ISubjectDAO getSubjectDAO() {
-        return new SubjectSqlDAO();
+        return new SubjectSqlDAO(connection);
     }
 
     @Override
