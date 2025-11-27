@@ -16,6 +16,12 @@ public class TeacherService {
     }
 
     public static void addTeacher(TeacherDomainModel teacher) {
-        return;
+        System.out.println(teacher);
+        GlobalConfig.connector.open();
+
+        TeacherDTO teacherDTO = TeacherDomainMapper.toDTO(teacher);
+
+        GlobalConfig.connector.getTeacherDAO().saveTeacher(teacherDTO);
+
     }
 }

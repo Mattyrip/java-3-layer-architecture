@@ -33,6 +33,24 @@ public class TeacherSqlDAO implements ITeacherDAO {
 
     @Override
     public void saveTeacher(TeacherDTO teacher) {
+        // SQL to insert the new teacher.
+        String sql = "INSERT INTO TEACHER (FIRST_NAME, LAST_NAME) VALUES (?, ?)";
 
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            // Set the parameters from the DTO
+            stmt.setString(1, teacher.getFirstName());
+            stmt.setString(2, teacher.getLastName());
+
+            // Execute the statement
+            int affectedRows = stmt.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new SQLException("Creating teacher failed, no rows affected.");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to save teacher: " + e.getMessage(), e);
+        }
     }
 }
