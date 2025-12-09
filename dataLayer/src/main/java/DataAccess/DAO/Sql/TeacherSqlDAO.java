@@ -1,7 +1,7 @@
 package DataAccess.DAO.Sql;
 
 import DataAccess.DAO.Interface.ITeacherDAO;
-import DataAccess.Mappers.TeacherDataMapper;
+import DataAccess.Mappers.Data.TeacherDataMapper;
 import DataAccess.Models.TeacherDTO;
 import lombok.RequiredArgsConstructor;
 
@@ -9,7 +9,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -18,7 +17,7 @@ public class TeacherSqlDAO implements ITeacherDAO {
 
     @Override
     public List<TeacherDTO> getAllTeachers() {
-        String sql = "SELECT ID, FIRST_NAME, LAST_NAME FROM TEACHER";
+        String sql = "SELECT ID, FIRST_NAME, LAST_NAME, LOGIN, PASSWORD_HASH FROM TEACHER";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
@@ -33,16 +32,17 @@ public class TeacherSqlDAO implements ITeacherDAO {
 
     @Override
     public void saveTeacher(TeacherDTO teacher) {
-        // SQL to insert the new teacher.
-        String sql = "INSERT INTO TEACHER (FIRST_NAME, LAST_NAME) VALUES (?, ?)";
+        String sql = "INSERT INTO TEACHER (FIRST_NAME, LAST_NAME, LOGIN, PASSWORD_HASH) VALUES (?, ?, ?, ?)";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
 
-            // Set the parameters from the DTO
+            //params
             stmt.setString(1, teacher.getFirstName());
             stmt.setString(2, teacher.getLastName());
+            stmt.setString(3, teacher.getLogin());
+            stmt.setString(4, teacher.getPasswordHash());
 
-            // Execute the statement
+            // Execute
             int affectedRows = stmt.executeUpdate();
 
             if (affectedRows == 0) {
@@ -51,6 +51,42 @@ public class TeacherSqlDAO implements ITeacherDAO {
 
         } catch (SQLException e) {
             throw new RuntimeException("Failed to save teacher: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
+    public boolean loginExists(String login) {
+        String sql = "SELECT COUNT(*) FROM TEACHER WHERE LOGIN = ?";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, login);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+                return false;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to check login existence", e);
+        }
+    }
+
+    @Override
+    public TeacherDTO getByLogin(String login) {
+        String sql = "SELECT ID, FIRST_NAME, LAST_NAME, LOGIN, PASSWORD_HASH FROM TEACHER WHERE LOGIN = ?";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, login);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return new TeacherDataMapper().toDTO(rs);
+                }
+                return null;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to load teacher by login", e);
         }
     }
 }

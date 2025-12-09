@@ -1,41 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0"
-            xmlns="http://javafx.com/javafx/23.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Presentation.Controllers.MainViewController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Presentation.Controllers.MainViewController">
 
-   <TabPane AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
-            AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+   <TabPane AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10">
 
       <!-- ================= TEACHERS TAB ================= -->
       <Tab text="Teachers">
          <AnchorPane>
-            <VBox spacing="10"
-                  AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
-                  AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+            <VBox spacing="10" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10">
 
-               <Label style="-fx-font-weight: bold;" text="Add New Teacher"/>
+               <Label style="-fx-font-weight: bold;" text="Add New Teacher" />
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="First Name:"/>
-                  <TextField fx:id="firstNameField" HBox.hgrow="ALWAYS"/>
+                  <Label prefWidth="80" text="First Name:" />
+                  <TextField fx:id="firstNameField" HBox.hgrow="ALWAYS" />
                </HBox>
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="Last Name:"/>
-                  <TextField fx:id="lastNameField" HBox.hgrow="ALWAYS"/>
+                  <Label prefWidth="80" text="Last Name:" />
+                  <TextField fx:id="lastNameField" HBox.hgrow="ALWAYS" />
+               </HBox>
+               <HBox spacing="10">
+                  <children>
+                     <Label prefWidth="80" text="Password:" />
+                     <PasswordField fx:id="passwordField" HBox.hgrow="ALWAYS" />
+                  </children>
                </HBox>
 
-               <Button text="Add Teacher" prefWidth="120"
-                       onAction="#handleAddTeacher"/>
+               <Button onAction="#handleAddTeacher" prefWidth="120" text="Add Teacher" />
 
-               <Label style="-fx-font-weight: bold;" text="All Teachers"/>
-               <ListView fx:id="teacherListView" VBox.vgrow="ALWAYS"/>
+               <Label style="-fx-font-weight: bold;" text="All Teachers" />
+               <ListView fx:id="teacherListView" VBox.vgrow="ALWAYS" />
+               <HBox spacing="10" />
 
             </VBox>
          </AnchorPane>
@@ -44,22 +53,19 @@
       <!-- ================= SUBJECTS TAB ================= -->
       <Tab text="Subjects">
          <AnchorPane>
-            <VBox spacing="10"
-                  AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
-                  AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+            <VBox spacing="10" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10">
 
-               <Label style="-fx-font-weight: bold;" text="Add New Subject"/>
+               <Label style="-fx-font-weight: bold;" text="Add New Subject" />
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="Name:"/>
-                  <TextField fx:id="subjectNameField" HBox.hgrow="ALWAYS"/>
+                  <Label prefWidth="80" text="Name:" />
+                  <TextField fx:id="subjectNameField" HBox.hgrow="ALWAYS" />
                </HBox>
 
-               <Button text="Add Subject" prefWidth="120"
-                       onAction="#handleAddSubject"/>
+               <Button onAction="#handleAddSubject" prefWidth="120" text="Add Subject" />
 
-               <Label style="-fx-font-weight: bold;" text="All Subjects"/>
-               <ListView fx:id="subjectListView" VBox.vgrow="ALWAYS"/>
+               <Label style="-fx-font-weight: bold;" text="All Subjects" />
+               <ListView fx:id="subjectListView" VBox.vgrow="ALWAYS" />
 
             </VBox>
          </AnchorPane>
@@ -67,42 +73,99 @@
       <!-- ================= LESSONS TAB ================= -->
       <Tab text="Lessons">
          <AnchorPane>
-            <VBox spacing="10"
-                  AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10"
-                  AnchorPane.rightAnchor="10" AnchorPane.bottomAnchor="10">
+            <VBox spacing="10" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10">
 
-               <Label style="-fx-font-weight: bold;" text="Add New Lesson"/>
+               <Label style="-fx-font-weight: bold;" text="Add New Lesson" />
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="Subject:"/>
-                  <ComboBox fx:id="lessonSubjectCombo" HBox.hgrow="ALWAYS"/>
+                  <Label prefWidth="80" text="Subject:" />
+                  <ComboBox fx:id="lessonSubjectCombo" HBox.hgrow="ALWAYS" />
                </HBox>
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="Teacher:"/>
-                  <ComboBox fx:id="lessonTeacherCombo" HBox.hgrow="ALWAYS"/>
+                  <Label prefWidth="80" text="Teacher:" />
+                  <ComboBox fx:id="lessonTeacherCombo" HBox.hgrow="ALWAYS" />
                </HBox>
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="Day:"/>
-                  <ChoiceBox fx:id="lessonDayChoice"/>
+                  <Label prefWidth="80" text="Day:" />
+                  <ChoiceBox fx:id="lessonDayChoice" />
                </HBox>
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="Time Slot:"/>
-                  <TextField fx:id="lessonTimeSlotField" HBox.hgrow="ALWAYS"/>
+                  <Label prefWidth="80" text="Time Slot:" />
+                  <TextField fx:id="lessonTimeSlotField" HBox.hgrow="ALWAYS" />
                </HBox>
 
                <HBox spacing="10">
-                  <Label prefWidth="80" text="School Year:"/>
-                  <TextField fx:id="lessonSchoolYearField" HBox.hgrow="ALWAYS"/>
+                  <Label prefWidth="80" text="School Year:" />
+                  <TextField fx:id="lessonSchoolYearField" HBox.hgrow="ALWAYS" />
                </HBox>
 
-               <Button text="Add Lesson" prefWidth="120"
-                       onAction="#handleAddLesson"/>
+               <Button onAction="#handleAddLesson" prefWidth="120" text="Add Lesson" />
 
-               <Label style="-fx-font-weight: bold;" text="All Lessons"/>
-               <ListView fx:id="lessonListView" VBox.vgrow="ALWAYS"/>
+               <Label style="-fx-font-weight: bold;" text="All Lessons" />
+               <ListView fx:id="lessonListView" VBox.vgrow="ALWAYS" />
+
+            </VBox>
+         </AnchorPane>
+      </Tab>
+      <Tab text="Students">
+         <AnchorPane>
+            <VBox spacing="10" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10">
+
+               <Label style="-fx-font-weight: bold;" text="Add New Student" />
+
+               <HBox spacing="10">
+                  <Label prefWidth="80" text="First Name:" />
+                  <TextField fx:id="studentFirstNameField" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <HBox spacing="10">
+                  <Label prefWidth="80" text="Last Name:" />
+                  <TextField fx:id="studentLastNameField" HBox.hgrow="ALWAYS" />
+               </HBox>
+
+               <Button onAction="#handleAddStudent" prefWidth="120" text="Add Student" />
+
+               <Label style="-fx-font-weight: bold;" text="All Students" />
+               <ListView fx:id="studentListView" VBox.vgrow="ALWAYS" />
+
+            </VBox>
+         </AnchorPane>
+      </Tab>
+      <!-- ================= ENROLLMENT TAB ================= -->
+      <Tab text="Enrollment">
+         <AnchorPane>
+            <VBox spacing="10" AnchorPane.bottomAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10" AnchorPane.topAnchor="10">
+
+               <Label style="-fx-font-weight: bold;" text="Enroll Student to Lesson" />
+
+               <!-- Year Filter -->
+               <HBox spacing="10">
+                  <Label prefWidth="80" text="School Year:" />
+                  <TextField fx:id="enrollmentYearField" HBox.hgrow="ALWAYS" />
+                  <Button onAction="#handleLoadLessonsForYear" text="Load Lessons" />
+               </HBox>
+
+               <HBox spacing="20">
+                  <!-- Students -->
+                  <VBox prefWidth="250" spacing="5">
+                     <Label style="-fx-font-weight: bold;" text="Students" />
+                     <ListView fx:id="enrollmentStudentList" VBox.vgrow="ALWAYS" />
+                  </VBox>
+
+                  <!-- Lessons -->
+                  <VBox prefWidth="300" spacing="5">
+                     <Label style="-fx-font-weight: bold;" text="Lessons" />
+                     <ListView fx:id="enrollmentLessonList" VBox.vgrow="ALWAYS" />
+                  </VBox>
+               </HBox>
+
+               <Button onAction="#handleEnroll" prefWidth="150" text="Enroll" />
+
+               <Label style="-fx-font-weight: bold;" text="Existing Enrollments" />
+               <ListView fx:id="enrollmentListView" VBox.vgrow="ALWAYS" />
 
             </VBox>
          </AnchorPane>

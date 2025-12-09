@@ -1,4 +1,4 @@
-package DataAccess.Mappers;
+package DataAccess.Mappers.Data;
 
 import DataAccess.Models.SubjectDTO;
 

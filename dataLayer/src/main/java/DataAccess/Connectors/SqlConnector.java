@@ -26,7 +26,7 @@ public class SqlConnector implements IDataConnector {
 
     @Override
     public IStudentDAO getStudentDAO() {
-        return new StudentSqlDAO();
+        return new StudentSqlDAO(connection);
     }
 
     @Override
@@ -51,6 +51,6 @@ public class SqlConnector implements IDataConnector {
 
     @Override
     public IEnrollmentDAO getEnrollmentDAO() {
-        return new EnrollmentSqlDAO();
+        return new EnrollmentSqlDAO(connection);
     }
 }

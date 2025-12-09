@@ -14,6 +14,7 @@ public class TeacherDomainMapper {
                 .id(dto.getId())
                 .firstName(dto.getFirstName())
                 .lastName(dto.getLastName())
+                .login(dto.getLogin())
                 .build();
     }
 
@@ -32,6 +33,7 @@ public class TeacherDomainMapper {
         dto.setId(domain.getId());
         dto.setFirstName(domain.getFirstName());
         dto.setLastName(domain.getLastName());
+        dto.setLogin(domain.getLogin());
         return dto;
     }
 }

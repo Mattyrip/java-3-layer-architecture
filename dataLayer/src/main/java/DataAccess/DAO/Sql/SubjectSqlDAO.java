@@ -1,7 +1,7 @@
 package DataAccess.DAO.Sql;
 
 import DataAccess.DAO.Interface.ISubjectDAO;
-import DataAccess.Mappers.SubjectDataMapper;
+import DataAccess.Mappers.Data.SubjectDataMapper;
 import DataAccess.Models.SubjectDTO;
 import lombok.RequiredArgsConstructor;
 

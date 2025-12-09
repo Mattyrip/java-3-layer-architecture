@@ -20,4 +20,9 @@ public class LessonService {
         LessonDTO dto = LessonDomainMapper.toDTO(lesson);
         GlobalConfig.connector.getLessonDAO().saveLesson(dto);
     }
+    public static List<LessonDomainModel> getLessonsByYear(String year) {
+        GlobalConfig.connector.open();
+        List<LessonDTO> dtos = GlobalConfig.connector.getLessonDAO().getLessonsByYear(year);
+        return LessonDomainMapper.toDomainList(dtos);
+    }
 }

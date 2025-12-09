@@ -1,4 +1,4 @@
-package DataAccess.Mappers;
+package DataAccess.Mappers.Data;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

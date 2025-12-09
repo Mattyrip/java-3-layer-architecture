@@ -7,4 +7,5 @@ import java.util.List;
 public interface ILessonDAO {
     List<LessonDTO> getAllLessons();
     void saveLesson(LessonDTO lesson);
+    List<LessonDTO> getLessonsByYear(String year);
 }

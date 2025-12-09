@@ -7,6 +7,7 @@ module dataLayer {
     exports DataAccess.DAO.Interface;
     exports DataAccess.DAO.Text;
     exports DataAccess.DAO.Sql;
-    exports DataAccess.Mappers;
     exports DataAccess.Connectors;
+    exports DataAccess.Mappers.Data;
+    exports DataAccess.Mappers.Text;
 }

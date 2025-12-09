@@ -11,4 +11,5 @@ public class TeacherDomainModel {
     Long id;
     String firstName;
     String lastName;
+    String login;
 }

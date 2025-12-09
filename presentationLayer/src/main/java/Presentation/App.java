@@ -5,27 +5,19 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.io.IOException;
-
-
-/**
- * JavaFX App
- */
 public class App extends Application {
 
-    @Override
-    public void start(Stage stage) throws IOException {
-        var javaVersion = SystemInfo.javaVersion();
-        var javafxVersion = SystemInfo.javafxVersion();
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/main-view.fxml"));
-        Scene scene = new Scene(loader.load());
+    public static SceneManager sceneManager;
 
-        stage.setScene(scene);
+    @Override
+    public void start(Stage stage) {
+        sceneManager = new SceneManager(stage);
+        sceneManager.show("login-view.fxml");  // Start from login
+        stage.setTitle("School App");
         stage.show();
     }
 
     public static void main(String[] args) {
         launch();
     }
-
 }
