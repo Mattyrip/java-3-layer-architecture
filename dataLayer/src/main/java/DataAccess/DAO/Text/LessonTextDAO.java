@@ -88,4 +88,18 @@ public class LessonTextDAO implements ILessonDAO {
 
         return list;
     }
+
+    @Override
+    public List<LessonDTO> getLessonsByTeacher(Long teacherId) {
+        List<LessonDTO> list = new ArrayList<>();
+
+        for (LessonDTO dto : getAllLessons()) {
+            if (dto.getTeacher() != null && dto.getTeacher().getId().equals(teacherId)) {
+                list.add(dto);
+            }
+        }
+
+        return list;
+    }
+
 }

@@ -4,6 +4,7 @@ import DataAccess.DAO.Interface.IEnrollmentDAO;
 import DataAccess.Mappers.Text.EnrollmentTextMapper;
 import DataAccess.Models.EnrollmentDTO;
 import DataAccess.GlobalConfig;
+import DataAccess.Models.StudentDTO;
 
 import java.io.*;
 import java.nio.file.*;
@@ -60,6 +61,33 @@ public class EnrollmentTextDAO implements IEnrollmentDAO {
             throw new RuntimeException("Failed to save enrollment", e);
         }
     }
+
+    @Override
+    public List<StudentDTO> getStudentsForLesson(long lessonId) {
+        List<StudentDTO> result = new ArrayList<>();
+
+        for (EnrollmentDTO e : getAllEnrollments()) {
+            if (e.getLesson() != null && e.getLesson().getId() == lessonId) {
+                result.add(e.getStudent());
+            }
+        }
+
+        return result;
+    }
+
+    @Override
+    public List<EnrollmentDTO> getEnrollmentsByLesson(Long lessonId) {
+        List<EnrollmentDTO> list = new ArrayList<>();
+
+        for (EnrollmentDTO e : getAllEnrollments()) {
+            if (e.getLesson() != null && e.getLesson().getId().equals(lessonId)) {
+                list.add(e);
+            }
+        }
+
+        return list;
+    }
+
 
     private long getNextId() {
         long max = 0;

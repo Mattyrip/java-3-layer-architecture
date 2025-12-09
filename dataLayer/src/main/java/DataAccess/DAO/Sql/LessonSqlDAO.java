@@ -96,5 +96,37 @@ public class LessonSqlDAO implements ILessonDAO {
         }
     }
 
+    @Override
+    public List<LessonDTO> getLessonsByTeacher(Long teacherId) {
+        String sql = """
+        SELECT
+            L.ID,
+            L.DAY_OF_WEEK,
+            L.TIME_SLOT,
+            L.SCHOOL_YEAR,
+            S.ID AS SUBJECT_ID,
+            S.NAME AS SUBJECT_NAME,
+            T.ID AS TEACHER_ID,
+            T.FIRST_NAME AS TEACHER_FIRST,
+            T.LAST_NAME AS TEACHER_LAST
+        FROM LESSON L
+        JOIN SUBJECT S ON L.SUBJECT_ID = S.ID
+        JOIN TEACHER T ON L.TEACHER_ID = T.ID
+        WHERE L.TEACHER_ID = ?
+    """;
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setLong(1, teacherId);
+            ResultSet rs = stmt.executeQuery();
+
+            LessonDataMapper mapper = new LessonDataMapper();
+            return mapper.toDTOList(rs);
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Error loading lessons for teacher " + teacherId, e);
+        }
+    }
+
 
 }

@@ -1,22 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="Presentation.Controllers.TeacherViewController"
-            prefHeight="400.0" prefWidth="600.0">
-    <VBox spacing="10" alignment="CENTER"
-          xmlns="http://javafx.com/javafx"
-          xmlns:fx="http://javafx.com/fxml">
+            prefHeight="500.0" prefWidth="700.0">
 
-        <Label fx:id="teacherLabel"/>
+    <VBox spacing="15" alignment="TOP_LEFT"
+          AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20">
+
+        <Label fx:id="teacherLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <Label text="Select Lesson:"/>
+        <ComboBox fx:id="lessonCombo"/>
+
+        <Label text="Select Student:"/>
+        <ComboBox fx:id="studentCombo"/>
+
+        <Label text="Select Date:"/>
+        <DatePicker fx:id="lessonDatePicker"/>
+
+        <Button text="Mark Absent" fx:id="markAbsentBtn"/>
+
+        <Label fx:id="statusLabel" style="-fx-text-fill: darkgreen;"/>
 
     </VBox>
-
-
 </AnchorPane>
