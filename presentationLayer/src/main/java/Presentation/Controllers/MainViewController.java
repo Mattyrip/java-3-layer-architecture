@@ -17,6 +17,8 @@ public class MainViewController {
     @FXML
     private TextField lastNameField;
     @FXML
+    private TextField loginField;
+    @FXML
     private PasswordField passwordField;
     @FXML
     private ListView<TeacherDomainModel> teacherListView;
@@ -113,18 +115,21 @@ public class MainViewController {
     private void handleAddTeacher() {
         if (firstNameField.getText().isEmpty() ||
                 lastNameField.getText().isEmpty() ||
-                passwordField.getText().isEmpty()) {
+                passwordField.getText().isEmpty() ||
+                loginField.getText().isEmpty()) {
             return;
         }
 
         TeacherService.addTeacher(TeacherDomainModel.builder()
                 .firstName(firstNameField.getText())
                 .lastName(lastNameField.getText())
-                .build(),passwordField.getText());
+                .login(loginField.getText())
+                .build(), passwordField.getText());
 
         firstNameField.clear();
         lastNameField.clear();
         passwordField.clear();
+        loginField.clear();
         loadTeachers();
         loadLessonSelectors();
     }
@@ -243,7 +248,6 @@ public class MainViewController {
 
         loadAllEnrollments();
     }
-
 
 
 }

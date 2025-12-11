@@ -6,8 +6,10 @@ import Domain.Models.TeacherDomainModel;
 import Domain.Services.AbsenceService;
 import Domain.Services.EnrollmentService;
 import Domain.Services.LessonService;
+import Presentation.Utils.ComboBoxCellFactory;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.util.Callback;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -40,6 +42,7 @@ public class TeacherViewController {
         teacherLabel.setText("Logged in: " + teacher.getFirstName() + " " + teacher.getLastName());
         loadTeacherLessons();
         setupListeners();
+        setupCellFactories();
     }
 
     private void loadTeacherLessons() {
@@ -88,5 +91,21 @@ public class TeacherViewController {
         AbsenceService.markAbsent(student, lesson, date);
 
         statusLabel.setText("Absence recorded.");
+    }
+
+    private void setupCellFactories() {
+
+
+        Callback<ListView<LessonDomainModel>, ListCell<LessonDomainModel>> lessonFactory =
+                ComboBoxCellFactory.createLessonCellFactory();
+
+        lessonCombo.setCellFactory(lessonFactory);
+        lessonCombo.setButtonCell(lessonFactory.call(null));
+
+        Callback<ListView<StudentDomainModel>, ListCell<StudentDomainModel>> studentFactory =
+                ComboBoxCellFactory.createStudentCellFactory();
+
+        studentCombo.setCellFactory(studentFactory);
+        studentCombo.setButtonCell(studentFactory.call(null));
     }
 }

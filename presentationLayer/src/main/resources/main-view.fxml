@@ -35,6 +35,12 @@
                </HBox>
                <HBox spacing="10">
                   <children>
+                     <Label prefWidth="80" text="Login:" />
+                     <TextField fx:id="loginField" HBox.hgrow="ALWAYS" />
+                  </children>
+               </HBox>
+               <HBox spacing="10">
+                  <children>
                      <Label prefWidth="80" text="Password:" />
                      <PasswordField fx:id="passwordField" HBox.hgrow="ALWAYS" />
                   </children>
