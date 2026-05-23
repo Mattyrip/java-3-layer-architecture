@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="Presentation.Controllers.TeacherViewController"
-            prefHeight="500.0" prefWidth="700.0">
+<AnchorPane prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Presentation.Controllers.TeacherViewController">
 
-    <VBox spacing="15" alignment="TOP_LEFT"
-          AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20">
+    <VBox alignment="TOP_LEFT" prefHeight="320.0" prefWidth="662.0" spacing="15" AnchorPane.leftAnchor="20" AnchorPane.topAnchor="20">
 
-        <Label fx:id="teacherLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        <Label fx:id="teacherLabel" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
 
-        <Label text="Select Lesson:"/>
-        <ComboBox fx:id="lessonCombo"/>
+        <Label text="Select Lesson:" />
+        <ComboBox fx:id="lessonCombo" />
 
-        <Label text="Select Student:"/>
-        <ComboBox fx:id="studentCombo"/>
+        <Label text="Select Student:" />
+        <ComboBox fx:id="studentCombo" />
 
-        <Label text="Select Date:"/>
-        <DatePicker fx:id="lessonDatePicker"/>
+        <Label text="Select Date:" />
+        <DatePicker fx:id="lessonDatePicker" />
 
-        <Button text="Mark Absent" fx:id="markAbsentBtn"/>
+        <Button fx:id="markAbsentBtn" text="Mark Absent" />
 
-        <Label fx:id="statusLabel" style="-fx-text-fill: darkgreen;"/>
+        <Label fx:id="statusLabel" style="-fx-text-fill: darkgreen;" />
 
     </VBox>
 </AnchorPane>
